@@ -1,43 +1,42 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# sunnys Smart Eye — one repository for the whole project.
 
-# dependencies
-node_modules/
+# Dependencies and package installs
+**/node_modules/
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+# Expo and Metro output
+**/.expo/
+**/dist/
+**/web-build/
+**/.metro-health-check*
 
-# Native
-.kotlin/
-*.orig.*
+# Android and iOS build output. Source files stay tracked.
+**/android/build/
+**/android/app/build/
+**/android/.gradle/
+**/android/.cxx/
+**/android/app/.cxx/
+**/android/local.properties
+**/ios/build/
+**/ios/Pods/
+**/ios/DerivedData/
+
+# Secrets and signing keys
+.env
+.env.*
+!.env.example
 *.jks
-*.p8
 *.p12
+*.p8
 *.key
 *.mobileprovision
+*.pem
+**/android/app/debug.keystore
 
-# Metro
-.metro-health-check*
-
-# debug
+# Logs and local machine files
 npm-debug.*
 yarn-debug.*
 yarn-error.*
-
-# macOS
 .DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-example
-
-# generated native folders
-/ios
-/android
+*.hprof
+*.iml
+.idea/

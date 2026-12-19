@@ -1,0 +1,13 @@
+/*
+FILE: global.css
+LOCATION: EXPO/sunnys/global.css
+WHY: NativeWind needs one CSS file before any screen can use className.
+WHAT: Turns on Tailwind's base, component, and utility styles for the whole app.
+HOW: The three @tailwind lines tell Tailwind which styles to build. Metro reads this file through nativewind in metro.config.js.
+WHEN: Loaded once at startup, when src/app/_layout.tsx imports it.
+WHERE: Every screen that sets a className uses these styles. The class list is scanned from tailwind.config.js.
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

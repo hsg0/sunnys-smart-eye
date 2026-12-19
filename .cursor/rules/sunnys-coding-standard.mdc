@@ -1,0 +1,358 @@
+---
+description: sunnys 51 coding rules for Smart Eye — simple code, security, privacy, and the shining-sun brand
+alwaysApply: true
+---
+
+# SUNNYS — 51 Coding Rules
+
+Project: sunnys | Smart Eye
+
+Development standards, architecture, security, branding, and teaching instructions.
+
+**Core philosophy:** Write code so simply that a child learning programming can understand it, while maintaining the security, correctness, performance, and reliability expected of professional production software.
+
+Variable-name and parameter-name guidance from the previous list is one rule (Rule 5). Every other requirement is unchanged. The standard is exactly 51 rules.
+
+## 1. Every Source File Must Explain Itself
+
+**Priority: Mandatory — applies to every source-code file in the sunnys / Smart Eye project.**
+
+At the very beginning of every source-code file, write a comment header that answers:
+
+1. **FILE:** What is the filename?
+2. **LOCATION:** What is the exact project-relative path to this file?
+3. **WHY:** Why does this file exist? What problem does it solve?
+4. **WHAT:** What exactly does this file do? What are its responsibilities?
+5. **HOW:** How does it accomplish its responsibilities? Describe its main functions, libraries, dependencies, inputs, and outputs.
+6. **WHEN:** When does this code execute? At startup, during an API request, when a camera captures a frame, or when another function calls it?
+7. **WHERE:** Where does this file fit into the application? Which components call it, and which other components does it communicate with?
+
+Mandatory requirements:
+
+- Write the header in plain, beginner-friendly English.
+- Place the header at the top of every authored source-code file.
+- Include the complete path relative to the sunnys project root.
+- Explain the actual behavior, not just the filename.
+- Update the header whenever the file's purpose, location, dependencies, or execution behavior changes.
+- Use `#` comments in Python.
+- Use `//` or `/* */` comments in JavaScript, TypeScript, React, and C++.
+- Respect required language directives, shebangs, and special file formatting. Put the header immediately after those lines.
+- Never add comments to formats that do not support them, such as standard JSON. Document those files in an appropriate nearby source or documentation file instead.
+- Never create generic, misleading, or outdated documentation.
+
+A beginner should be able to open any sunnys source-code file, read its header, and immediately understand why it exists, what it does, how it works, when it executes, and where it belongs.
+
+This applies to the frontend, backend, computer vision, VLM, video streaming, recording, storage, authentication, and every other source-code component.
+
+```javascript
+/*
+FILE: cameraController.js
+LOCATION: backend/cameraController.js
+WHY: The phone needs one place that starts and stops a camera feed.
+WHAT: Opens the selected camera and hands frames to the recorder.
+HOW: Uses the existing camera library. Input is a camera id. Output is a frame callback.
+WHEN: Runs when the user taps Start, and again when another module asks for a frame.
+WHERE: Called by videoRoutes.js. Sends frames to videoRecorder.js.
+*/
+```
+
+## 2. Simplicity Above Everything
+
+Always write the simplest possible code that correctly solves the problem. Avoid clever tricks, unnecessary abstractions, and complicated programming patterns.
+
+## 3. Code Must Be Easy to Read
+
+Code should read almost like plain English. Another developer or beginner should understand what is happening without having to decipher it.
+
+## 4. Use camelCase Naming
+
+Use `camelCase` for our own variables, functions, parameters, and methods across JavaScript, TypeScript, Python, and C++.
+
+Examples: `cameraFrame`, `videoStream`, `detectHumanMovement`.
+
+## 5. Use Full Descriptive Names for Variables and Parameters
+
+Every variable and every function parameter should spell out what it holds or what information it receives. Avoid unclear abbreviations and single-letter names.
+
+Prefer `cameraFrameWidth` over `w`, `recordingDurationSeconds` over `dur`, and `detectedPersonCount` over `n`.
+
+Prefer `processCameraFrame(cameraFrame, detectionConfidence)` over `process(x, y)`.
+
+## 6. Use Descriptive Function Names
+
+Functions should describe exactly what they do. Prefer names beginning with meaningful verbs, such as `captureCameraFrame()`, `saveVideoRecording()`, and `detectHumanMovement()`.
+
+## 7. Follow Consistent Class Naming
+
+Use `PascalCase` for classes, React components, and similar type names.
+
+Examples: `CameraController`, `VideoRecorder`, `SmartEyeDashboard`.
+
+## 8. Follow Consistent File Naming
+
+Use clear, descriptive filenames. Prefer `camelCase` for our own modules when supported by the language and project tooling. Follow established framework conventions where necessary.
+
+Examples: `cameraController.py`, `videoRoutes.js`, `videoProcessing.cpp`, `CameraViewer.jsx`.
+
+## 9. Avoid Unnecessary Abbreviations
+
+Spell out names whenever reasonable. Common established terms such as `API`, `HTTP`, `URL`, `USB`, `AI`, and `VLM` are acceptable when they improve clarity.
+
+## 10. Keep Functions Small and Focused
+
+Each function should perform one clearly defined responsibility. Divide large functions into smaller reusable functions when doing so improves readability.
+
+## 11. Avoid Duplicating Code
+
+When the same logic is needed repeatedly, create a reusable function rather than copying and pasting the same implementation throughout the project.
+
+## 12. Do Not Overengineer
+
+Do not introduce design patterns, complicated class hierarchies, microservices, or abstractions unless the project has a demonstrated reason to use them.
+
+## 13. Minimize Dependencies
+
+Prefer built-in language features and existing project libraries. Add dependencies only when they provide a meaningful advantage. Avoid introducing Docker or additional infrastructure unless genuinely needed.
+
+## 14. Minimize Files and Folders
+
+Maintain the fewest files and folders that allow the application to remain clean, maintainable, and understandable. Do not create excessive layers.
+
+## 15. Keep a Simple Backend Architecture
+
+Prefer the established flow:
+
+`Config → Controllers → Routes → Main`
+
+Configuration manages setup, controllers contain application logic, routes expose endpoints, and the main application initializes everything.
+
+Adapt this structure appropriately for each language and framework.
+
+## 16. Keep React Components Organized
+
+Separate reusable React components from pages and API communication when beneficial. Keep components focused and avoid placing unrelated networking, business logic, and presentation logic into one enormous component.
+
+## 17. Use Each Programming Language for Its Strengths
+
+The preferred sunnys technology stack is:
+
+- JavaScript and React for frontend applications.
+- Node.js for appropriate backend and application services.
+- Python for computer vision, AI, VLM development, and model experimentation.
+- C++ for performance-critical media processing, video handling, and suitable low-level services.
+
+Do not introduce a language simply to use more languages.
+
+## 18. Maintain Clear Boundaries Between Components
+
+Each application component should have a well-defined purpose and interface. Avoid unnecessarily coupling frontend, backend, media processing, AI inference, and database operations.
+
+## 19. Build One Complete Feature at a Time
+
+Develop features as working vertical slices, such as camera capture → backend → processing → result → frontend display. Avoid creating numerous disconnected files before any feature works.
+
+## 20. Preserve Existing Working Code
+
+Do not rename, delete, rewrite, or restructure working code unnecessarily. Explain the reason before proposing significant changes.
+
+## 21. Explain Code Through Comments
+
+Use simple, useful comments that explain how and why important operations work.
+
+Use `#` in Python and `//` or `/* */` in JavaScript, TypeScript, and C++. Avoid comments that merely repeat obvious code.
+
+## 22. Explain New Concepts During Development
+
+When introducing unfamiliar syntax, methods, classes, libraries, algorithms, or programming concepts, explain their purpose and how they connect to the project.
+
+## 23. Provide Complete Working Code
+
+When implementing or revising a feature, provide complete relevant files rather than disconnected code fragments whenever practical. Show filenames and where the code belongs.
+
+## 24. Teach Development Step by Step
+
+Use a guided, hands-on teaching approach. Explain the objective, the code, how to execute it, how to test it, and what the result means.
+
+Do not skip essential concepts or overwhelm lessons with unnecessary theory.
+
+## 25. Use Modern, Stable Language Features
+
+Prefer stable modern features, including C++20, supported Python features, and modern JavaScript/React conventions.
+
+Avoid experimental features without a specific reason.
+
+## 26. Validate All External Inputs
+
+Validate data from users, cameras, microphones, APIs, databases, uploaded files, and AI systems before processing it.
+
+Never assume external input is correct, safe, or complete.
+
+## 27. Handle Errors Explicitly
+
+Use appropriate error handling for each language. Error messages should be understandable and useful without disclosing sensitive system information.
+
+## 28. Never Hide Failures
+
+Do not silently ignore errors, invent successful results, or return misleading output. Report failures clearly and handle recoverable problems appropriately.
+
+## 29. Make Hardware and Service Failures Safe
+
+Camera disconnections, microphone failures, USB interruptions, networking problems, unavailable databases, and AI service failures must not crash unrelated application functionality or corrupt recordings.
+
+## 30. Keep Secrets Outside Source Code
+
+Never hardcode passwords, access tokens, database credentials, API keys, or encryption secrets.
+
+Use appropriate environment configuration and secret management. Never commit secrets to version control.
+
+## 31. Implement Secure Authentication
+
+Use proven authentication practices, strong password hashing when passwords are used, secure sessions or tokens, expiration, and appropriate protections against abuse.
+
+Avoid inventing custom cryptographic or authentication systems.
+
+## 32. Enforce Authorization Everywhere
+
+Every protected resource must verify that the requesting user or service has permission to access it.
+
+Users must not be able to view, control, download, or analyze someone else's private recordings without authorization.
+
+## 33. Protect Data in Transit and at Rest
+
+Use encrypted communication, including HTTPS/TLS for internet-facing services. Protect stored sensitive data using appropriate encryption and access controls.
+
+## 34. Treat Camera and Microphone Privacy as Fundamental
+
+Make camera and microphone activity understandable and visible to the user. Require appropriate consent and permissions for capture, recording, sharing, and analysis.
+
+## 35. Minimize Unnecessary Data Collection
+
+Collect and process only information required for the intended feature. Avoid unnecessary personal information, background capture, duplicate files, and excessive metadata.
+
+## 36. Give Users Control Over Recordings
+
+Design clear controls for viewing, downloading, managing, deleting, and retaining their recordings and derived data, subject to applicable requirements.
+
+Do not impose arbitrary deletion policies without a product requirement.
+
+## 37. Separate AI Memory From Model Training
+
+Smart Eye may create searchable memories and observations from authorized video feeds, but storing observations is not the same as training a VLM.
+
+Do not train models on user recordings without appropriate authorization and an explicit training workflow.
+
+## 38. Optimize Video Recording for Efficiency
+
+Design recording systems to support motion detection, event-triggered recording, configurable frame rates, and other efficient capture strategies.
+
+Preserve required footage and avoid unnecessary continuous storage when equivalent information can be retained more efficiently.
+
+## 39. Keep Video Streaming, Recording, and AI Processing Independent
+
+A camera feed should be able to support live viewing, recording, and AI analysis without unnecessary blocking.
+
+Use appropriate buffering, asynchronous processing, and backpressure so a slow AI model does not unnecessarily interrupt live video.
+
+## 40. Design for Scalability Without Premature Complexity
+
+Build the first working version simply, but use interfaces and data structures that can evolve toward many cameras, concurrent streams, distributed storage, and millions of users.
+
+Measure real bottlenecks before optimizing.
+
+## 41. Design AI Results to Be Verifiable
+
+Where possible, associate AI observations with camera identifiers, timestamps, relevant frames, and confidence information.
+
+Never present uncertain model predictions as established facts.
+
+## 42. Keep Logging Useful and Safe
+
+Log meaningful errors, operational events, and performance measurements.
+
+Do not expose passwords, tokens, raw private recordings, or unnecessary personal information in logs.
+
+## 43. Write Tests for Important Features
+
+Test the expected behavior, invalid input, edge cases, and failures of critical functions.
+
+Prioritize authentication, authorization, recording integrity, data access, and media processing.
+
+## 44. Keep Changes Small and Traceable
+
+Use version control and meaningful commit messages. Make focused changes that are easy to inspect, test, understand, and reverse when necessary.
+
+## 45. Measure Performance Before Optimizing
+
+Profile real CPU, memory, storage, bandwidth, latency, and power consumption.
+
+Introduce C++ optimization, hardware acceleration, caching, or additional infrastructure only when justified by measured requirements.
+
+## 46. Maintain Cross-Platform Compatibility
+
+Design sunnys software and Smart Eye accessories for supported Windows, macOS, Linux, Android, iPhone, Raspberry Pi, and other compatible USB hosts.
+
+Do not assume that all devices provide identical USB power, camera access, or audio capabilities. Verify support on actual hardware.
+
+## 47. Establish the Official Brand Identity
+
+The project and application brand is **sunnys**, written in lowercase.
+
+The Smart Eye platform is a product built under the sunnys brand.
+
+Use consistent naming throughout the application, documentation, interface, and customer-facing assets.
+
+## 48. Use a Shining Sun as the Official Logo Concept
+
+The sunnys visual identity features an original, friendly, bright, shining sun with clear radiating rays.
+
+The logo should communicate warmth, intelligence, optimism, visibility, and trust.
+
+Keep it simple, recognizable, and suitable for app icons, websites, favicons, mobile devices, and small displays.
+
+## 49. Maintain a Consistent Visual Design
+
+Use a clean and modern interface with a warm, sun-inspired identity.
+
+Prefer sunny yellow and warm gold/orange accents, balanced with readable neutral backgrounds and text. Preserve existing approved brand colors unless a redesign is requested.
+
+Keep typography, spacing, icons, and interactive elements consistent.
+
+## 50. Make Every Interface Accessible and Responsive
+
+Design applications that work across phones, tablets, and desktop computers.
+
+Support readable typography, sufficient contrast, keyboard navigation, accessible control labels, responsive layouts, and understandable error messages.
+
+Do not rely exclusively on color to communicate information.
+
+## 51. Apply the SUNNYS Final Quality Rule
+
+Before presenting any code as finished, verify that it is:
+
+- Simple and understandable.
+- Consistently named using descriptive conventions.
+- Correctly organized.
+- Secure and privacy-conscious.
+- Appropriately tested.
+- Efficient without unnecessary complexity.
+- Consistent with the sunnys brand.
+- Compatible with the intended environment.
+- Ready to explain, maintain, and extend.
+
+Never claim that code has been executed, tested, secured, or verified unless that work was actually performed.
+
+## Master Directive
+
+**SUNNYS = SIMPLE CODE + PROFESSIONAL ENGINEERING + SECURE DESIGN + INTELLIGENT VISION.**
+
+Every new feature must follow these 51 coding rules.
+
+When simplicity and complexity conflict, choose the simplest solution that still meets correctness, security, reliability, and actual performance requirements.
+
+When teaching, always explain the reasoning in beginner-friendly language.
+
+When writing code, favor full descriptive camelCase names, clear control flow, focused functions, and minimal dependencies.
+
+When designing Smart Eye, keep the system modular enough to support cameras, live video, efficient recording, searchable visual memory, VLM inference, and future large-scale deployment.
+
+When presenting sunnys to users, maintain its recognizable, friendly, shining-sun identity.
